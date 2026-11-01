@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="hsIsoFace"><path d="M10 14h12v15.5h14V14h12v40H36V38.5H22V54H10z"/></clipPath>
+    <clipPath id="hsIsoSide"><path d="M48 14 53 11v40l-5 3z"/></clipPath>
+  </defs>
+  <g transform="translate(2.5 1)">
+    <!-- build plate -->
+    <path d="M4 56H46L55 50.6H13Z" fill="#1e2a3a"/>
+    <path d="M4 56H46v2H4Z" fill="#111823"/>
+    <path d="M46 56 55 50.6v2L46 58Z" fill="#111823"/>
+    <path d="M11.4 52.6H53" stroke="#8b98a9" stroke-opacity=".22" stroke-width=".6"/>
+
+    <!-- counters as shadowed recesses: holds the letterform on any background -->
+    <path d="M27 11H41L36 14v15.5H22V14Z" fill="#1e2a3a"/>
+    <path d="M22 38.5h14V54H22Z" fill="#1e2a3a"/>
+    <g stroke="#8b98a9" stroke-opacity=".3" stroke-width=".6" fill="none">
+      <path d="M27 11v15.5M27 35.5V51"/>
+    </g>
+
+    <g stroke="#1e2a3a" stroke-width=".45">
+      <path d="M22 29.5h14l5-3H27Z" fill="#e6edf3"/>
+      <path d="M48 14 53 11v40l-5 3z" fill="#8b98a9"/>
+      <path d="M10 14h12l5-3H15Z" fill="#e6edf3"/>
+      <path d="M36 14h12l5-3H41Z" fill="#e6edf3"/>
+    </g>
+
+    <g clip-path="url(#hsIsoSide)" stroke="#0b0f16" stroke-opacity=".26" stroke-width="1" fill="none">
+      <path d="M47 17.6 54 13.4M47 24.8 54 20.6M47 32 54 27.8M47 39.2 54 35M47 46.4 54 42.2M47 53.6 54 49.4"/>
+    </g>
+
+    <!-- front face of the H -->
+    <path d="M10 14h12v15.5h14V14h12v40H36V38.5H22V54H10z" fill="#f0b429" stroke="#1e2a3a" stroke-width=".7"/>
+
+    <g clip-path="url(#hsIsoFace)" stroke="#0b0f16" stroke-opacity=".2" stroke-width="1.1" fill="none">
+      <path d="M9 17.6H49M9 21.2H49M9 24.8H49M9 28.4H49M9 32H49M9 35.6H49M9 39.2H49M9 42.8H49M9 46.4H49M9 50H49M9 53.6H49"/>
+    </g>
+
+    <!-- the layer going down right now: laid from the front, bead at the leading edge -->
+    <path d="M36 14h12l-2.25 1.35H38.25Z" fill="#f0b429"/>
+    <ellipse cx="44.25" cy="12.65" rx="2.7" ry="1.2" fill="#f0b429" stroke="#1e2a3a" stroke-width=".45"/>
+
+    <!-- print head, sitting on the surface it is building -->
+    <path d="M40 4h8.5v3H40Z" fill="#58a6ff"/>
+    <path d="M42 7h4.5l-1.15 4.4h-2.2Z" fill="#8b98a9"/>
+    <path d="M44.25 11v1.8" stroke="#f0b429" stroke-width="1.7"/>
+  </g>
+</svg>
