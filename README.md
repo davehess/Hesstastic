@@ -183,6 +183,50 @@ the QuarmBossTracker monorepo, where they were built to deploy on Vercel. **This
 repo is now the deployed copy.** Do not edit both — leaving two copies means
 they silently diverge and the deployed one stops matching the one being edited.
 
+## The logo
+
+A letter H being 3D printed, in two marks sharing one rule: **gold is the
+printed part, grey is the machine, blue is heat.**
+
+| File | What it is | Used for |
+|---|---|---|
+| `logo.svg` | Isometric extruded H on a build plate, layer lines on the front face, nozzle above | Large / header / social |
+| `favicon.svg` | The H traced as one continuous filament strand | The favicon and anywhere small |
+| `logo-animated.svg` | `logo.svg` plus a CSS build-up: the H prints from the plate up, holds, loops | The hero on `index.html` |
+| `favicon.ico` | 16/32/48, PNG-in-ICO | Legacy browsers, `/favicon.ico` probes |
+| `favicon-32.png`, `apple-touch-icon.png` | Raster fallbacks | Older browsers; iOS home screen |
+
+Two marks rather than one because they fail in opposite directions: the
+isometric version is the most convincing 3D print and the least legible at
+16px, where the filament version is cleanest. Each is used where it wins.
+
+### Three things here are load-bearing
+
+**The animated logo must be inlined, not `<img src>`.** `prefers-reduced-motion`
+does **not** reach an SVG referenced as an image or a CSS background in
+Chromium — only an inline `<svg>` honours it. Reference it with `<img>` and
+motion-sensitive users get the animation anyway. That is why the markup is
+pasted into `index.html` rather than linked.
+
+**The animation's resting state is the static mark, verified.** With
+`prefers-reduced-motion: reduce`, and with the `<style>` block removed
+entirely, it renders byte-identical to `logo.svg`. Animating at rest it differs
+by 81 of 65,536 pixels at a maximum of 2/255 — Chromium compositing the
+transform-animated layer, not a design difference. The default state is
+*finished*; the animation overrides it. So if CSS never runs, you get the
+complete logo, never a blank or half-built one.
+
+**The animation's CSS classes are namespaced `hs-*` on purpose.** They were
+bare single letters (`.r`, `.h`, `.k`…). Inlined into a page, `.k` collides
+with this stylesheet's own `.stackrow .k`. Keep the prefix.
+
+### Regenerating the raster files
+
+`favicon.ico` was assembled by hand — the ICO container embeds PNG streams
+verbatim, which is why no image library is needed (and this environment's
+Pillow is broken anyway). `apple-touch-icon.png` is rendered on an **opaque**
+background on purpose: iOS squares the icon off and renders transparency black.
+
 ## Deliberate omissions
 
 Two things are left out of the content on purpose, and both should stay out:
