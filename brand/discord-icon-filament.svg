@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
+  <title>Hesstastic</title>
+  <defs>
+    <radialGradient id="dcA" cx="18%" cy="8%" r="78%">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity=".16"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dcB" cx="86%" cy="4%" r="70%">
+      <stop offset="0" stop-color="#f0b429" stop-opacity=".13"/><stop offset="1" stop-color="#f0b429" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="#0b0f16"/><rect width="64" height="64" fill="url(#dcA)"/><rect width="64" height="64" fill="url(#dcB)"/>
+  <g transform="translate(32 32) scale(0.74) translate(-32 -31.4)">
+  <defs>
+    <mask id="fil-m">
+      <path d="M17.5 54V14V33H46.5V14V54" fill="none" stroke="#fff" stroke-width="10"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <!-- heated build plate -->
+  <rect x="11.5" y="59" width="41" height="1" rx=".5" fill="#58a6ff" opacity=".6"/>
+  <rect x="11.5" y="59.8" width="41" height="1.5" rx=".75" fill="#8b98a9" opacity=".38"/>
+  <!-- nozzle: heater block, cone, flat orifice -->
+  <path d="M41 1.5h11v4.1h-2L48.3 10.4h-3.6L43 5.6h-2z" fill="#8b98a9"/>
+  <path d="M43 5.6h7L48.3 10.4h-3.6z" fill="#0b0f16" opacity=".2"/>
+  <!-- the H: one continuous strand of filament -->
+  <path d="M17.5 54V14V33H46.5V14V54" fill="none" stroke="#f0b429" stroke-width="10"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- layer lines -->
+  <g mask="url(#fil-m)" fill="none" stroke="#0b0f16" stroke-width="1.15" opacity=".19">
+    <path d="M10 12H55M10 17.6H55M10 23.2H55M10 28.8H55M10 34.4H55M10 40H55M10 45.6H55M10 51.2H55M10 56.8H55"/>
+  </g>
+  </g>
+</svg>

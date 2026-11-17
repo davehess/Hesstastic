@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
+  <title>Hesstastic</title>
+  <defs>
+    <radialGradient id="dcA" cx="18%" cy="8%" r="78%">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dcB" cx="86%" cy="4%" r="70%">
+      <stop offset="0" stop-color="#f0b429" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#f0b429" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="#0b0f16"/>
+  <rect width="64" height="64" fill="url(#dcA)"/>
+  <rect width="64" height="64" fill="url(#dcB)"/>
+  <g transform="translate(32 32) scale(0.72) translate(-32 -32)">
+  <style>
+    @keyframes hsRise{0%{transform:translateY(53.5px)}62.5%,91%{transform:translateY(9.5px)}
+      92.8%{transform:translateY(14px)}95.5%{transform:translateY(30px)}98.5%{transform:translateY(48px)}100%{transform:translateY(53.5px)}}
+    @keyframes hsLift{0%{transform:translateY(39.5px)}56.1%,92.8%{transform:translateY(0)}
+      95.5%{transform:translateY(16px)}98.5%{transform:translateY(34px)}100%{transform:translateY(39.5px)}}
+    @keyframes hsSweep{0%,56.1%,100%{transform:translateX(0)}18.7%{transform:translateX(-1.5px)}37.4%{transform:translateX(1.5px)}}
+    @keyframes hsSlab{0%{transform:translateY(-60px)}34.1%{transform:translateY(-60px);animation-timing-function:step-start}
+      95.42%{transform:translateY(0);animation-timing-function:step-start}100%{transform:translateY(-60px)}}
+    @keyframes hsTopA{0%{opacity:1}21.3%{opacity:1;animation-timing-function:step-start}
+      34.1%{opacity:0;animation-timing-function:step-start}64%{opacity:1}68%{opacity:0}
+      91%{opacity:0;animation-timing-function:step-start}95.42%{opacity:1;animation-timing-function:step-start}
+      96.92%{opacity:0;animation-timing-function:step-start}100%{opacity:1}}
+    @keyframes hsTopB{0%{opacity:0}21.3%{opacity:0;animation-timing-function:step-start}
+      34.1%{opacity:1;animation-timing-function:step-start}95.42%{opacity:0;animation-timing-function:step-start}
+      96.92%{opacity:1;animation-timing-function:step-start}100%{opacity:0}}
+    @media (prefers-reduced-motion:no-preference){
+      .hs-r{animation:hsRise 6.4s linear infinite}
+      .hs-q{animation:hsSlab 6.4s linear infinite}
+      .hs-h{animation:hsLift 6.4s linear infinite}
+      .hs-s{animation:hsSweep 6.4s ease-in-out infinite}
+      .hs-a{animation:hsLift 6.4s linear infinite,hsTopA 6.4s linear infinite}
+      .hs-k{animation:hsLift 6.4s linear infinite,hsTopB 6.4s linear infinite}
+    }
+  </style>
+  <defs>
+    <clipPath id="hsIsoFace"><path d="M10 14h12v15.5h14V14h12v40H36V38.5H22V54H10z"/></clipPath>
+    <clipPath id="hsIsoSide"><path d="M48 14 53 11v40l-5 3z"/></clipPath>
+    <clipPath id="hsGrow">
+      <rect class="hs-r" x="-20" y="0" width="110" height="90"/>
+      <path class="hs-q" d="M22 29.5H36V26.5H27Z"/>
+    </clipPath>
+    <!-- keeps the fresh-layer top at or above the cut: if an engine will not animate
+         clipPath contents, this parks it off-mark instead of sliding it through a solid H -->
+    <clipPath id="hsAbove"><rect class="hs-r" x="-20" y="-90" width="110" height="90.5"/></clipPath>
+  </defs>
+  <g transform="translate(2.5 1)">
+    <!-- build plate: always present, never animated -->
+    <path d="M4 56H46L55 50.6H13Z" fill="#1e2a3a"/>
+    <path d="M4 56H46v2H4Z" fill="#111823"/>
+    <path d="M46 56 55 50.6v2L46 58Z" fill="#111823"/>
+    <path d="M11.4 52.6H53" stroke="#8b98a9" stroke-opacity=".22" stroke-width=".6"/>
+
+    <g clip-path="url(#hsGrow)">
+      <!-- counters as shadowed recesses -->
+      <path d="M27 11H41L36 14v15.5H22V14Z" fill="#1e2a3a"/>
+      <path d="M22 38.5h14V54H22Z" fill="#1e2a3a"/>
+      <g stroke="#8b98a9" stroke-opacity=".3" stroke-width=".6" fill="none">
+        <path d="M27 11v15.5M27 35.5V51"/>
+      </g>
+
+      <g stroke="#1e2a3a" stroke-width=".45">
+        <path d="M22 29.5h14l5-3H27Z" fill="#e6edf3"/>
+        <path d="M48 14 53 11v40l-5 3z" fill="#8b98a9"/>
+        <path d="M10 14h12l5-3H15Z" fill="#e6edf3"/>
+        <path d="M36 14h12l5-3H41Z" fill="#e6edf3"/>
+      </g>
+
+      <g clip-path="url(#hsIsoSide)" stroke="#0b0f16" stroke-opacity=".26" stroke-width="1" fill="none">
+        <path d="M47 17.6 54 13.4M47 24.8 54 20.6M47 32 54 27.8M47 39.2 54 35M47 46.4 54 42.2M47 53.6 54 49.4"/>
+      </g>
+
+      <!-- front face of the H -->
+      <path d="M10 14h12v15.5h14V14h12v40H36V38.5H22V54H10z" fill="#f0b429" stroke="#1e2a3a" stroke-width=".7"/>
+
+      <g clip-path="url(#hsIsoFace)" stroke="#0b0f16" stroke-opacity=".2" stroke-width="1.1" fill="none">
+        <path d="M9 17.6H49M9 21.2H49M9 24.8H49M9 28.4H49M9 32H49M9 35.6H49M9 39.2H49M9 42.8H49M9 46.4H49M9 50H49M9 53.6H49"/>
+      </g>
+
+      <!-- the layer going down right now -->
+      <path d="M36 14h12l-2.25 1.35H38.25Z" fill="#f0b429"/>
+    </g>
+
+    <!-- top surface of the layer being laid: full width while bridging, two stems otherwise.
+         This is the mark's own top-face geometry, so it lands exactly on it and fades away. -->
+    <g clip-path="url(#hsAbove)" stroke="#1e2a3a" stroke-width=".45" fill="#e6edf3">
+      <path class="hs-k" d="M10 14h38l5-3H15Z" opacity="0"/>
+      <path class="hs-a" d="M10 14h12l5-3H15ZM36 14h12l5-3H41Z" opacity="0"/>
+    </g>
+
+    <!-- print head, riding the surface it is building -->
+    <g class="hs-h"><g class="hs-s">
+      <ellipse cx="44.25" cy="12.65" rx="2.7" ry="1.2" fill="#f0b429" stroke="#1e2a3a" stroke-width=".45"/>
+      <path d="M40 4h8.5v3H40Z" fill="#58a6ff"/>
+      <path d="M42 7h4.5l-1.15 4.4h-2.2Z" fill="#8b98a9"/>
+      <path d="M44.25 11v1.8" stroke="#f0b429" stroke-width="1.7"/>
+    </g></g>
+  </g>
+  </g>
+</svg>
