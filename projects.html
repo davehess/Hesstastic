@@ -37,8 +37,66 @@
   </div>
 </header>
 
-<section>
-  <div class="wrap">
+<div class="wrap proj-grid">
+  <aside class="proj-side">
+    <div class="proj-side-in">
+      <div class="proj-side-t">On this page</div>
+      <a href="#overview" class="here">Overview</a>
+        <a href="#raid-mimic">Raid Mimic</a>
+        <a href="#games">Party games</a>
+        <a href="#prompter">Podcast Prompter</a>
+        <a href="#writing">The writing</a>
+        <a href="#site">This site</a>
+    </div>
+  </aside>
+
+  <main class="proj-main">
+
+<section id="overview">
+  <div>
+    <h2 class="rv">Overview</h2>
+    <div class="h2sub rv">Everything that is built, in one table.</div>
+    <div class="tblwrap rv">
+      <table class="tbl">
+        <thead><tr><th>Project</th><th>What it is</th><th>Where it lives</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Raid Mimic</td>
+            <td>Free Windows raid overlays for EverQuest, and the four-component real-time platform behind them</td>
+            <td><a href="https://raidmimic.com/">raidmimic.com</a></td>
+          </tr>
+          <tr>
+            <td>Party games</td>
+            <td>Celebrity, Salad Bowl, Werewolf and Uno golf — built for a room of people holding their own phones</td>
+            <td><a href="https://games.hesstastic.com/">games.hesstastic.com</a></td>
+          </tr>
+          <tr>
+            <td>Podcast Prompter</td>
+            <td>A teleprompter that follows the speaker through the microphone rather than scrolling at a fixed rate</td>
+            <td><a href="https://prompter.hesstastic.com/">prompter.hesstastic.com</a></td>
+          </tr>
+          <tr>
+            <td>The writing</td>
+            <td>How the work is done, and what the assistance behind it actually cost</td>
+            <td><a href="/method.html">method</a> · <a href="/business-case.html">business case</a></td>
+          </tr>
+          <tr>
+            <td>This site</td>
+            <td>Static HTML and one stylesheet — no build step, nothing fetched at render time</td>
+            <td>hesstastic.com</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rv muted" style="margin-top:18px;font-size:13.5px">
+      Each one is written up below, with the measured figures behind it and a link so you can go and
+      look rather than taking my word for it.
+    </p>
+  </div>
+</section>
+
+<section id="raid-mimic">
+  <div>
     <h2 class="rv">Raid Mimic</h2>
     <div class="h2sub rv">A four-component real-time platform, built and operated solo.</div>
     <p class="rv muted">
@@ -130,15 +188,23 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section id="games">
+  <div>
     <h2 class="rv">Party games</h2>
-    <div class="h2sub rv">Celebrity and Salad Bowl, built to be handed round a room.</div>
+    <div class="h2sub rv">Four of them, built to be handed round a room.</div>
     <p class="rv muted">
-      Two game modes — Celebrity, played in three rounds where the same names are described, then cut
-      down to a single word, then acted out; and Salad Bowl, the one-round variant. Teams are
-      assigned at random or drafted, turns run a minute with time carried over between rounds, and
-      game state survives a refresh rather than losing the room's progress to a stray reload.
+      <strong style="color:var(--text)">Celebrity</strong>, played in three rounds where the same
+      names are described, then cut to a single word, then acted out, and
+      <strong style="color:var(--text)">Salad Bowl</strong>, its one-round variant. Teams drafted or
+      drawn at random, minute turns with time carried between rounds, and game state that survives a
+      refresh rather than losing the room's progress to a stray reload.
+    </p>
+    <p class="rv muted">
+      Alongside them, <strong style="color:var(--text)">Werewolf</strong> — a full role roster with a
+      narrator view, where a player's role is shown once and never redisplayed, because a phone left
+      face-up on a table should not give the game away — and
+      <strong style="color:var(--text)">Uno golf</strong>, a synced scorecard with saved players and
+      resumable games.
     </p>
     <p class="rv muted">
       The interesting constraint is the hardware it actually runs on: <strong
@@ -168,6 +234,12 @@
     </div>
     <div class="rv">
       <div class="stackrow" style="margin-top:22px">
+        <span class="k">Live at</span>
+        <span class="v"><a href="https://games.hesstastic.com/">games.hesstastic.com</a> — each game
+          also answers on its own name: <code>celebrity</code>, <code>salad</code>,
+          <code>werewolf</code>, <code>golf</code></span>
+      </div>
+      <div class="stackrow">
         <span class="k">Size</span>
         <span class="v">~7,500 lines across the client and its edge functions</span>
       </div>
@@ -175,8 +247,8 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section id="prompter">
+  <div>
     <h2 class="rv">Podcast Prompter</h2>
     <div class="h2sub rv">A teleprompter that keeps up with the person speaking.</div>
     <p class="rv muted">
@@ -227,8 +299,8 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section id="writing">
+  <div>
     <h2 class="rv">The writing</h2>
     <div class="h2sub rv">How it was built, and what the assistance cost.</div>
     <div class="grid2">
@@ -254,8 +326,8 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section id="site">
+  <div>
     <h2 class="rv">This site</h2>
     <div class="h2sub rv">Small, but it makes a point.</div>
     <p class="rv muted">
@@ -266,6 +338,9 @@
     </p>
   </div>
 </section>
+
+  </main>
+</div>
 
 <footer>
   <div class="wrap">
@@ -317,6 +392,38 @@
     el.style.transitionDelay = Math.min(i % 6, 5) * 45 + 'ms';
     io.observe(el);
   });
+})();
+
+// Sidebar follows the section you are reading. Progressive enhancement only:
+// without it the links still work, they just do not highlight.
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.proj-side a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function(a){
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) byId[el.id] = a;
+  });
+  var ids = Object.keys(byId);
+  // Measure on each change rather than tracking intersection flags: adjacent
+  // sections both intersect the band at a boundary, and picking the first of
+  // those highlights the one you just left.
+  function sync(){
+    var current = ids[0], LINE = 80;
+    ids.forEach(function(id){
+      if (document.getElementById(id).getBoundingClientRect().top <= LINE) current = id;
+    });
+    // the last section is never tall enough to reach LINE, so it would never
+    // light up; at the bottom of the page it is what you are looking at
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      current = ids[ids.length - 1];
+    }
+    links.forEach(function(a){ a.classList.toggle('here', a === byId[current]); });
+  }
+  var spy = new IntersectionObserver(sync, { rootMargin: '0px 0px -40% 0px', threshold: 0 });
+  ids.forEach(function(id){ spy.observe(document.getElementById(id)); });
+  addEventListener('scroll', sync, { passive: true });
+  sync();
 })();
 </script>
 </body>
