@@ -76,6 +76,14 @@
   }
   @keyframes prMeter{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 
+  /* ── Hero wordmark ─────────────────────────────────────────────────── */
+  /* Inlined, not <img src>, because prefers-reduced-motion does not reach an
+     SVG used as an image or a CSS background in Chromium. Default state is the
+     finished word; the animation builds it, so a browser that never animates
+     still shows HESSTASTIC rather than an empty plate. */
+  .wordmark{display:block;width:100%;max-width:620px;height:auto;margin:0 0 26px}
+  @media (max-width:640px){.wordmark{margin-bottom:18px}}
+
   /* ── Hero logo ─────────────────────────────────────────────────────── */
   /* Inlined rather than <img src>, because prefers-reduced-motion does not
      reach an SVG referenced as an image or a CSS background in Chromium —
