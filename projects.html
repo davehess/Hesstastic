@@ -30,24 +30,36 @@
     <div class="eyebrow rv">Projects</div>
     <h1 class="rv" style="font-size:clamp(30px,5.4vw,48px)">Things that are<br>actually running</h1>
     <p class="lede rv">
-      A real-time platform whose users all show up at once on a fixed schedule, the overlays they
-      download to use it, a party game for a room full of people holding their own phones, and a
-      prompter that follows whoever is talking. Different problems, same habit of shipping the thing
-      and then operating it.
+      A real-time platform whose users all show up at once on a fixed schedule, a party game for a
+      room full of people holding their own phones, and a prompter that follows whoever is talking.
+      Different problems, same habit of shipping the thing and then operating it.
     </p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <h2 class="rv">Wolfpack</h2>
+    <h2 class="rv">Raid Mimic</h2>
     <div class="h2sub rv">A four-component real-time platform, built and operated solo.</div>
     <p class="rv muted">
+      Free Windows overlays for EverQuest on Project Quarm, and the platform behind them. Everything
+      starts from the log file the game already writes: a damage and tank meter, boss debuff
+      tracking, spell and countdown timers, a complete-heal chain tracker, and a replay view for
+      reading a fight back afterwards.
+    </p>
+    <p class="rv muted">
       Telemetry flows from software running on end-user machines, through an authenticated HTTP
-      ingest layer, into Postgres, and back out to a Discord bot, a public web app, and a set of
+      ingest layer, into Postgres, and back out to a Discord bot, a web app, and a set of
       always-on-top desktop overlays that update sub-second while a user is mid-event. Four
       components, four deployment targets, four independent release cadences — each with its own
       version and its own rollback story.
+    </p>
+    <p class="rv muted">
+      The constraint that shaped all of it is that <strong style="color:var(--text)">it runs on
+      machines I cannot reach.</strong> It reads a log on someone else's PC, draws over a fullscreen
+      game, and has to be safe to leave running unattended for hours — so it ships its own update
+      channel, rolls itself back after a crash loop, and in local mode contacts nothing but GitHub
+      to check for updates to itself.
     </p>
     <div class="stats">
       <div class="stat rv"><div class="n" data-count="624">0</div><div class="l">combat encounters parsed &amp; reconciled</div></div>
@@ -56,7 +68,7 @@
       <div class="stat rv"><div class="n" data-count="1851">0</div><div class="l">commits across four components</div></div>
     </div>
     <p class="rv" style="margin-top:20px">
-      <a href="https://wolfpack.quest/about">Go and look at it — wolfpack.quest →</a>
+      <a href="https://raidmimic.com/">Go and look at it — raidmimic.com →</a>
     </p>
 
     <div class="grid2" style="margin-top:24px">
@@ -97,35 +109,21 @@
         <div class="meta">Production + addressable preview environment</div>
       </div>
     </div>
-  </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <h2 class="rv">Raid Mimic</h2>
-    <div class="h2sub rv">Damage, boss debuffs and timers, on your screen while you raid.</div>
-    <p class="rv muted">
-      The desktop half of the platform above, as the thing people actually download. Free Windows
-      overlays for EverQuest on Project Quarm, built entirely from the log the game already writes:
-      a damage and tank meter, boss debuff tracking, spell and countdown timers, a complete-heal
-      chain tracker, and a replay view for reading a fight back after it has gone wrong.
-    </p>
-    <p class="rv muted">
-      The constraint that shaped it is that <strong style="color:var(--text)">it runs on machines I
-      cannot reach.</strong> It reads a log file on someone else's PC, updates sub-second over a
-      fullscreen game, and has to be safe to leave running unattended for a four-hour raid — so it
-      ships with its own update channel, rolls itself back after a crash loop, and in local mode
-      contacts nothing but GitHub to check for its own updates.
-    </p>
     <div class="rv">
-      <div class="stackrow" style="margin-top:22px">
+      <div class="stackrow" style="margin-top:24px">
         <span class="k">Live at</span>
         <span class="v"><a href="https://raidmimic.com/">raidmimic.com</a> — free, Windows,
           download from GitHub releases</span>
       </div>
       <div class="stackrow">
+        <span class="k">Tailor-made</span>
+        <span class="v"><a href="https://wolfpack.quest/about">wolfpack.quest</a> — a bespoke
+          build of the same platform for one guild, with surfaces that only make sense for them</span>
+      </div>
+      <div class="stackrow">
         <span class="k">In progress</span>
-        <span class="v">Shared and synced features run for one guild today; hosting for other
+        <span class="v">Shared and synced features run for that one guild today; hosting for other
           guilds, and Linux, are still being built</span>
       </div>
     </div>
@@ -273,7 +271,7 @@
   <div class="wrap">
     <a href="mailto:contact@hesstastic.com">contact@hesstastic.com</a> &nbsp;·&nbsp;
     <a href="https://www.linkedin.com/in/hesstastic/">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="https://wolfpack.quest/about">wolfpack.quest</a>
+    <a href="https://raidmimic.com/">raidmimic.com</a>
   </div>
 </footer>
 
