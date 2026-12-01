@@ -30,9 +30,10 @@
     <div class="eyebrow rv">Projects</div>
     <h1 class="rv" style="font-size:clamp(30px,5.4vw,48px)">Things that are<br>actually running</h1>
     <p class="lede rv">
-      Two things with real users on them: a real-time platform whose user base all shows up at once
-      on a fixed schedule, and a party game built for a room full of people holding their own phones.
-      Different problems, same habit of shipping it and then operating it.
+      A real-time platform whose users all show up at once on a fixed schedule, the overlays they
+      download to use it, a party game for a room full of people holding their own phones, and a
+      prompter that follows whoever is talking. Different problems, same habit of shipping the thing
+      and then operating it.
     </p>
   </div>
 </header>
@@ -101,8 +102,40 @@
 
 <section>
   <div class="wrap">
-    <h2 class="rv">Celebrity / Salad Bowl</h2>
-    <div class="h2sub rv">A party word game, built to be handed round a room.</div>
+    <h2 class="rv">Raid Mimic</h2>
+    <div class="h2sub rv">Damage, boss debuffs and timers, on your screen while you raid.</div>
+    <p class="rv muted">
+      The desktop half of the platform above, as the thing people actually download. Free Windows
+      overlays for EverQuest on Project Quarm, built entirely from the log the game already writes:
+      a damage and tank meter, boss debuff tracking, spell and countdown timers, a complete-heal
+      chain tracker, and a replay view for reading a fight back after it has gone wrong.
+    </p>
+    <p class="rv muted">
+      The constraint that shaped it is that <strong style="color:var(--text)">it runs on machines I
+      cannot reach.</strong> It reads a log file on someone else's PC, updates sub-second over a
+      fullscreen game, and has to be safe to leave running unattended for a four-hour raid — so it
+      ships with its own update channel, rolls itself back after a crash loop, and in local mode
+      contacts nothing but GitHub to check for its own updates.
+    </p>
+    <div class="rv">
+      <div class="stackrow" style="margin-top:22px">
+        <span class="k">Live at</span>
+        <span class="v"><a href="https://raidmimic.com/">raidmimic.com</a> — free, Windows,
+          download from GitHub releases</span>
+      </div>
+      <div class="stackrow">
+        <span class="k">In progress</span>
+        <span class="v">Shared and synced features run for one guild today; hosting for other
+          guilds, and Linux, are still being built</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="rv">Party games</h2>
+    <div class="h2sub rv">Celebrity and Salad Bowl, built to be handed round a room.</div>
     <p class="rv muted">
       Two game modes — Celebrity, played in three rounds where the same names are described, then cut
       down to a single word, then acted out; and Salad Bowl, the one-round variant. Teams are
@@ -137,13 +170,39 @@
     </div>
     <div class="rv">
       <div class="stackrow" style="margin-top:22px">
-        <span class="k">Live at</span>
-        <span class="v"><a href="https://celebrity.hesstastic.com/">celebrity.hesstastic.com</a>
-          — also answers on <code>celeb</code>, <code>salad</code> and <code>saladbowl</code></span>
-      </div>
-      <div class="stackrow">
         <span class="k">Size</span>
         <span class="v">~7,500 lines across the client and its edge functions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="rv">Podcast Prompter</h2>
+    <div class="h2sub rv">A teleprompter that keeps up with the person speaking.</div>
+    <p class="rv muted">
+      A prompter for recording a podcast with guests. A host writes the show as a plain-text script,
+      guests join with an invite code, and everyone reads from the same running order — a rundown
+      for planning, a stage view for reading from, and a cast view for who is on.
+    </p>
+    <p class="rv muted">
+      The part worth building was the pacing. A prompter that scrolls at a fixed rate is wrong the
+      moment anyone ad-libs, so there is a <strong style="color:var(--text)">listen mode that follows
+      the speaker through the microphone</strong> and advances the script against what is actually
+      being said, with a fixed-speed fallback for when that is not wanted. Text can be mirrored for
+      anyone reading through beam-splitter glass.
+    </p>
+    <div class="rv">
+      <div class="stackrow" style="margin-top:22px">
+        <span class="k">Live at</span>
+        <span class="v"><a href="https://prompter.hesstastic.com/">prompter.hesstastic.com</a>
+          — join with an invite code from the host</span>
+      </div>
+      <div class="stackrow">
+        <span class="k">Scripts</span>
+        <span class="v">Plain-text and markdown-like, so a show can be written anywhere and pasted
+          in; the format is documented in the app</span>
       </div>
     </div>
   </div>
@@ -186,34 +245,6 @@
       it. Scroll-reveal and count-up are written directly against the browser's intersection
       observer, reduced motion is honoured, and no page scrolls sideways on a phone.
     </p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="rv">Also on this domain</h2>
-    <div class="h2sub rv">Needs your call before it goes public.</div>
-    <div class="todo rv">
-      <h3>Not listed yet</h3>
-      <p>
-        Two loose ends I have not written up, because I would be guessing:
-      </p>
-      <ul>
-        <li><code>parser</code> — described to me as <em>"a link to an installer"</em>, in the past
-            tense, so I do not know whether it is still live or which installer it served. Not linked
-            until that is settled.</li>
-        <li><code>discord</code> — on Vercel, purpose unknown.</li>
-      </ul>
-      <p>
-        <code>home</code>, <code>login</code>, <code>rr</code> and <code>help</code> point at
-        Porkbun's own parking hosts, so they are almost certainly not real sites and are left out
-        deliberately.
-      </p>
-      <p>
-        Tell me what these are and they become proper entries. Delete this whole
-        <code>&lt;section&gt;</code> if you would rather they stayed unlisted.
-      </p>
-    </div>
   </div>
 </section>
 
