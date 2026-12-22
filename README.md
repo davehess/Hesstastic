@@ -9,7 +9,7 @@ third party that can break it.
 
 | File | URL | What it is |
 |---|---|---|
-| `index.html` | `/` | Landing page — routes to About, Projects, Contact |
+| `index.html` | `/` | Landing page — Blueprint wordmark and workbench hero, then routes to About, Projects, Contact |
 | `about.html` | `/about.html` | Engineering profile: the system, its scale, four worked problems |
 | `projects.html` | `/projects.html` | What is running, with measured scale and a link to the live product |
 | `contact.html` | `/contact.html` | Email and LinkedIn |
@@ -17,6 +17,7 @@ third party that can break it.
 | `business-case.html` | `/business-case.html` | What one AI-assisted seat returns, measured |
 | `ws1home.html` | `/ws1home.html` | The page that lived here first, preserved |
 | `style.css` | — | The one stylesheet, shared by all seven pages |
+| `workbench.js` | — | The homepage hero: the Blueprint wordmark and the clickable workbench. No dependencies |
 | `eqmimic/index.html` | `/eqmimic/` | eqmimic.quest, design A (demo-led). Self-contained: own styles, does not use `style.css` |
 | `eqmimic/b/index.html` | `/eqmimic/b/` | eqmimic.quest, design B (ledger-led). Self-contained |
 | `eqmimic/demo/index.html` | `/eqmimic/demo/` | The demo with sample data, layout A: a guided tour of one raid night |
